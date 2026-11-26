@@ -47,8 +47,8 @@ CubicEOS = AllEOS{4};
 % TheFluid = {'water'};   MassFrac1 = 1;    temp_K = 630;    pres_kPa = 22.5e3; 
 
 % TheFluid = {'CO2','1,2-propanediol'};   MassFrac1 = 0.50;  pres_kPa = 1e3;  temp_K = 273.15 + 10 ;  
-TheFluid = {'CO2','1,3-propanediol'};   MassFrac1 = 0.50;  pres_kPa = 1e3;  temp_K = 273.15 + 10 ;  
-% TheFluid = {'water','Ethylamine'};   MassFrac1 = 0.10;  pres_kPa = 1e3;  temp_K = 373.15 + 10 ;  
+% TheFluid = {'CO2','1,3-propanediol'};   MassFrac1 = 0.50;  pres_kPa = 1e3;  temp_K = 273.15 + 10 ;  
+TheFluid = {'water','Ethylamine'};   MassFrac1 = 0.10;  pres_kPa = 1e3;  temp_K = 373.15 + 10 ;  
 
 
 % GL.tempc = 
