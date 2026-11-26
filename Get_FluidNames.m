@@ -20,12 +20,12 @@ clear;clc;path(path,[pwd,'/Classes']); format short;  AllEOS = {'PR','SRK','PTV'
 
 % 
 % % fluids avaiable in REFPROP
-f_fluidname('REFPROP') 
+% f_fluidname('REFPROP') 
 
 
 % the current existing oils 
-f_fluidname('oils') 
+% f_fluidname('oils') 
 
 % 
 % % complete list of fluids
-% f_fluidname('all') 
+f_fluidname('all') 

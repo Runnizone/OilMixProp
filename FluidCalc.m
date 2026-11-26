@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%% preparation %%%%%%%%%%%%%%%%%%%%%%%%%
 clear;clc;path(path,[pwd,'/Classes']); format short;  AllEOS = {'PR','SRK','PTV','YFR'};      warning('off'); 
-% rmpath('C:\Xiaoxian\Github\OilMixProp\Classes')
-rmpath('C:\Xiaoxian\Github\HEoS\Classes')
+rmpath('C:\Xiaoxian\Github\CubicEOS\Classes')
+% rmpath('C:\Xiaoxian\Github\HEoS\Classes')
 
 %%%  Define cubic EoS, PTV and YFR are recommended %%%
 CubicEOS = AllEOS{4}; 
@@ -27,7 +27,7 @@ CubicEOS = AllEOS{4};
 % TheFluid = {'water','nitrogen','argon'};   MassFrac1 = 0.5; MassFrac2 = 0.2;  pres_kPa = 1.0e3;  temp_K = 273.15 + 30;  
 % TheFluid = {'benzene','ethanol'};   MassFrac1 = 0.5;  pres_kPa = 1.0e3;  temp_K = 273.15 + 30;  
 % TheFluid = {'Shrieve POE68','R32'}; MassFrac1 = 0.6;  pres_kPa = 15e3;  temp_K = 273.15;  
-% TheFluid = {'HATCOL 4467','propane'}; MassFrac1 = 0.55;  pres_kPa = 0.1e3;  temp_K = 298.15;  
+% TheFluid = {'HATCOL 4467','propane'}; MassFrac1 = 0.01;  pres_kPa = 3e3;  temp_K = 400.15;  
 % TheFluid = {'TUD POE68','CO2'}; MassFrac1 = 0.5;  pres_kPa = 11e3;  temp_K = 350.15;  
 % TheFluid = {'13BUTADIENE','ARGON'}; MassFrac1 = 0.5;  pres_kPa = 300;  temp_K = 400;  
 % TheFluid = {'13BUTADIENE','N-butyric acid'}; MassFrac1 = 0.5;  pres_kPa = 300;  temp_K = 400;  
@@ -43,6 +43,19 @@ CubicEOS = AllEOS{4};
 % TheFluid = {'CO2'};   MassFrac1 = 1;  pres_kPa = 3558.3162;  temp_K = 3.341282000000000e+02 ;    D_kgm3 = 66.0147;
 % TheFluid = {'R134a','nitrogen','CO2'}; MoleFrac1 = 0.8;  MoleFrac2 = 0.1;    temp_K = 300;  pres_kPa  = 1000; 
 
+% TheFluid = {'water','hydrogen'};   MoleFrac1 = 0.01;    temp_K = 300;   pres_kPa = 100; 
+% TheFluid = {'water'};   MassFrac1 = 1;    temp_K = 630;    pres_kPa = 22.5e3; 
+
+% TheFluid = {'CO2','1,2-propanediol'};   MassFrac1 = 0.50;  pres_kPa = 1e3;  temp_K = 273.15 + 10 ;  
+TheFluid = {'CO2','1,3-propanediol'};   MassFrac1 = 0.50;  pres_kPa = 1e3;  temp_K = 273.15 + 10 ;  
+% TheFluid = {'water','Ethylamine'};   MassFrac1 = 0.10;  pres_kPa = 1e3;  temp_K = 373.15 + 10 ;  
+
+
+% GL.tempc = 
+% GL.presc = 
+% GL.Dc_mol = 
+% GL.acentric = 
+
 
 % TheFluid = {...
 %     'METHANE',      'ETHANE',       'PROPANE',      'BUTANE',      ...
@@ -50,9 +63,9 @@ CubicEOS = AllEOS{4};
 %     'HEXANE',      'HEPTANE',     'OCTANE',      'DECANE',      ...
 %     'ETHYLENE',     'PROPYLEN',    '1BUTENE',      'C2BUTENE',     ...
 %     'T2BUTENE',     'IBUTENE',    'ACETYLENE',    'CYCLOHEX'      ...
-% };   MoleFrac0 = ones(20,1) * 0.05;   MoleFrac1 = 0; pres_kPa = 3.4e1;  temp_K = 290; 
+% };   MoleFrac0 = ones(20,1) * 0.05;   MoleFrac1 = 0.1; pres_kPa = 3.4e1;  temp_K = 290; 
 
-TheFluid = { 'METHANE',   'ETHANE',   'ETHYLENE', 'PROPYLEN'}; MoleFrac0 = ones(4,1) * 0.25;   MoleFrac1 = 0;    temp_K = 1400;  pres_kPa  = 7e3; 
+% TheFluid = { 'METHANE',   'ETHANE',   'ETHYLENE', 'PROPYLEN'}; MoleFrac0 = ones(4,1) * 0.25;   MoleFrac1 = 0;    temp_K = 1400;  pres_kPa  = 7e3; 
 
 
 %%% parameter preperation %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
@@ -168,7 +181,7 @@ ff = OilPropm('All','T',temp_K,'P',pres_kPa,MassFrac,GL,0,0);
 
         fprintf('Phase behavior in mole fraction. \n');
         fprintf('                Solid       Liquid2     Liquid1     Vapor\n');
-        fprintf('%10s%12.6f%12.6f%12.6f%12.6f\n\n','all:', ff.Frac_mole);
+        fprintf('%10s%12.6f%12.6f%12.6f%12.6f\n','all:', ff.Frac_mole);
         % fprintf('          %10s      %10s  \n' ,TheFluid{:}  )
 
         for icomp = 1:ncomp
